@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slidr Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Brand core */
+  --moonstone:#00BBCC; --rose:#FF0078; --spacecadet:#24283E; --blizzard:#FFFFFF;
+
+  /* Moonstone ramp */
+  --moonstone-50:#EBFAFB;--moonstone-100:#D6F4F7;--moonstone-200:#A8E8EE;--moonstone-300:#70D9E2;
+  --moonstone-400:#33C9D6;--moonstone-500:#00BBCC;--moonstone-600:#009DAB;--moonstone-700:#007F8B;
+  --moonstone-800:#00616A;--moonstone-900:#00474E;
+  /* Rose ramp */
+  --rose-50:#FFEBF4;--rose-100:#FFD6E9;--rose-200:#FFA8D1;--rose-300:#FF70B3;--rose-400:#FF3393;
+  --rose-500:#FF0078;--rose-600:#D60065;--rose-700:#AD0052;--rose-800:#85003E;--rose-900:#61002E;
+  /* Space Cadet ramp */
+  --sc-50:#EDEEF0;--sc-100:#DCDDE0;--sc-200:#B5B6BD;--sc-300:#848793;--sc-400:#505365;
+  --sc-500:#24283E;--sc-600:#1E2234;--sc-700:#181B2A;--sc-800:#131520;--sc-900:#0E0F18;
+  /* Neutral (cool gray) ramp */
+  --n-50:#F7F7F8;--n-100:#EBECEE;--n-200:#D4D6DB;--n-300:#BABCC5;--n-400:#8C909E;
+  --n-500:#5B6075;--n-600:#51566B;--n-700:#484D62;--n-800:#3E4358;--n-900:#34394E;
+  /* Semantic */
+  --success:#157A47;--success-bg:#E7F6EE;--warning:#8A5800;--warning-bg:#FBF1DD;
+  --error:#C81E40;--error-bg:#FBE9ED;--info:#0E6F92;--info-bg:#E4F2F8;
+
+  /* Role tokens */
+  --bg:var(--n-50); --surface:#FFFFFF; --text:var(--sc-500); --text-muted:var(--n-600);
+  --border:var(--n-200); --border-strong:var(--n-300);
+  --primary:var(--moonstone-500); --primary-hover:var(--moonstone-600); --on-primary:var(--sc-500);
+  --cta:var(--rose-500); --cta-hover:var(--rose-600); --on-cta:#FFFFFF;
+  --link:var(--moonstone-700); --focus:var(--moonstone-500);
+
+  /* Type */
+  --font:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --fs-display:clamp(2.4rem,5vw,3.25rem);--fs-h1:2.25rem;--fs-h2:1.75rem;--fs-h3:1.375rem;
+  --fs-h4:1.125rem;--fs-body:1rem;--fs-sm:0.875rem;--fs-cap:0.75rem;
+
+  /* Spacing (4px base) */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  /* Radii */
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-pill:999px;
+  /* Elevation */
+  --sh-sm:0 1px 2px rgba(36,40,62,.06),0 1px 3px rgba(36,40,62,.08);
+  --sh-md:0 4px 12px rgba(36,40,62,.08),0 2px 4px rgba(36,40,62,.06);
+  --sh-lg:0 16px 40px rgba(36,40,62,.12),0 4px 12px rgba(36,40,62,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:var(--fs-body);
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:240px 1fr;max-width:1320px;margin:0 auto}
+/* Sidebar */
+.side{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;padding:var(--sp-6) var(--sp-5);
+  border-right:1px solid var(--border);background:var(--surface)}
+.side .brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--sc-500);display:flex;align-items:center;gap:8px}
+.side .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--moonstone-500);box-shadow:0 0 0 4px var(--moonstone-100)}
+.side .tag{font-size:var(--fs-cap);color:var(--text-muted);text-transform:uppercase;letter-spacing:.12em;margin:4px 0 var(--sp-6) 20px}
+.side nav a{display:block;color:var(--text-muted);text-decoration:none;font-size:var(--fs-sm);font-weight:500;
+  padding:7px 12px;border-radius:var(--r-sm);transition:.15s}
+.side nav a:hover{background:var(--moonstone-50);color:var(--moonstone-800)}
+/* Main */
+main{padding:var(--sp-7) var(--sp-7);max-width:980px}
+section{margin-bottom:var(--sp-8);scroll-margin-top:24px}
+.eyebrow{font-size:var(--fs-cap);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--moonstone-700)}
+h1{font-size:var(--fs-display);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--sc-500);margin:8px 0}
+h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.02em;margin:0 0 6px;color:var(--sc-500)}
+h3{font-size:var(--fs-h3);font-weight:600;margin:var(--sp-5) 0 var(--sp-3);color:var(--sc-500)}
+h4{font-size:var(--fs-h4);font-weight:600;margin:0 0 8px;color:var(--sc-500)}
+p.lead{font-size:1.125rem;color:var(--text-muted);max-width:60ch}
+.muted{color:var(--text-muted)}
+.divider{height:1px;background:var(--border);margin:var(--sp-6) 0}
+.hero{background:linear-gradient(135deg,var(--moonstone-50),#fff 60%);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:var(--sp-7);box-shadow:var(--sh-sm)}
+.hero .pills{display:flex;gap:8px;margin-top:var(--sp-5);flex-wrap:wrap}
+.swatchgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--sp-3)}
+.swatch{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.swatch .chip{height:72px}
+.swatch .meta{padding:10px 12px}
+.swatch .name{font-weight:600;font-size:var(--fs-sm)}
+.swatch .hex{font-size:var(--fs-cap);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.swatch .ratio{font-size:var(--fs-cap);margin-top:2px}
+.rampbar{display:flex;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border)}
+.rampbar div{flex:1;height:56px;display:flex;align-items:flex-end;justify-content:center;font-size:10px;padding-bottom:4px;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--sh-sm)}
+.demo{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp-6);box-shadow:var(--sh-sm)}
+.row{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:center}
+.col{display:flex;flex-direction:column;gap:var(--sp-3)}
+/* Buttons */
+.btn{font-family:inherit;font-weight:600;font-size:var(--fs-body);border-radius:var(--r-md);
+  border:1.5px solid transparent;padding:11px 20px;cursor:pointer;transition:.15s;line-height:1;display:inline-flex;
+  align-items:center;gap:8px;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--moonstone-300);outline-offset:2px}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-hover)}
+.btn-cta{background:var(--cta);color:var(--on-cta)}
+.btn-cta:hover{background:var(--cta-hover)}
+.btn-secondary{background:transparent;color:var(--sc-500);border-color:var(--border-strong)}
+.btn-secondary:hover{border-color:var(--sc-500);background:var(--n-50)}
+.btn-ghost{background:transparent;color:var(--moonstone-800)}
+.btn-ghost:hover{background:var(--moonstone-50)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-sm{padding:7px 14px;font-size:var(--fs-sm)}
+.btn-lg{padding:14px 26px;font-size:1.0625rem}
+a.link{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--moonstone-200)}
+a.link:hover{border-color:var(--moonstone-500)}
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-cap);font-weight:600;
+  padding:4px 10px;border-radius:var(--r-pill);letter-spacing:.01em}
+.badge .d{width:6px;height:6px;border-radius:50%}
+.b-brand{background:var(--moonstone-50);color:var(--moonstone-800)} .b-brand .d{background:var(--moonstone-500)}
+.b-rose{background:var(--rose-50);color:var(--rose-700)} .b-rose .d{background:var(--rose-500)}
+.b-neutral{background:var(--n-100);color:var(--n-700)} .b-neutral .d{background:var(--n-500)}
+.b-success{background:var(--success-bg);color:var(--success)} .b-success .d{background:var(--success)}
+.b-warning{background:var(--warning-bg);color:var(--warning)} .b-warning .d{background:var(--warning)}
+.b-error{background:var(--error-bg);color:var(--error)} .b-error .d{background:var(--error)}
+.b-info{background:var(--info-bg);color:var(--info)} .b-info .d{background:var(--info)}
+/* Inputs */
+label.fld{font-size:var(--fs-sm);font-weight:600;color:var(--sc-500);display:block;margin-bottom:6px}
+.input{width:100%;font-family:inherit;font-size:var(--fs-body);padding:11px 14px;border:1.5px solid var(--border-strong);
+  border-radius:var(--r-md);background:#fff;color:var(--text);transition:.15s}
+.input::placeholder{color:var(--n-400)}
+.input:focus{outline:none;border-color:var(--moonstone-500);box-shadow:0 0 0 3px var(--moonstone-100)}
+.input.err{border-color:var(--error)} .input.err:focus{box-shadow:0 0 0 3px var(--error-bg)}
+.help{font-size:var(--fs-cap);color:var(--text-muted);margin-top:6px}
+.help.err{color:var(--error)}
+/* Alerts */
+.alert{border-radius:var(--r-md);padding:14px 16px;display:flex;gap:12px;font-size:var(--fs-sm);border:1px solid transparent}
+.alert .ico{font-weight:800}
+.al-info{background:var(--info-bg);color:var(--info);border-color:#bfe1ee}
+.al-success{background:var(--success-bg);color:var(--success);border-color:#bfe6cf}
+.al-warning{background:var(--warning-bg);color:var(--warning);border-color:#ecd9ad}
+.al-error{background:var(--error-bg);color:var(--error);border-color:#f1c4cd}
+/* Stat card */
+.stat{padding:var(--sp-5)}
+.stat .num{font-size:2.25rem;font-weight:800;letter-spacing:-.02em;color:var(--moonstone-800)}
+.stat .lbl{font-size:var(--fs-sm);color:var(--text-muted);font-weight:500}
+/* Content card */
+.ccard{overflow:hidden;max-width:320px}
+.ccard .top{height:120px;background:linear-gradient(135deg,var(--moonstone-400),var(--moonstone-700))}
+.ccard .body{padding:var(--sp-5)}
+.ccard .body h4{margin-bottom:6px}
+/* Nav demo */
+.navbar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-radius:var(--r-md);
+  border:1px solid var(--border);background:#fff}
+.navbar .links{display:flex;gap:22px;font-size:var(--fs-sm);font-weight:500;color:var(--sc-500)}
+.navbar .links span{cursor:pointer} .navbar .links span:hover{color:var(--moonstone-700)}
+.logo-mark{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;color:var(--sc-500)}
+.logo-mark .dot{width:14px;height:14px;border-radius:50%;background:var(--moonstone-500)}
+/* Footer demo */
+.footerdemo{background:var(--sc-500);color:#fff;border-radius:var(--r-md);padding:var(--sp-6)}
+.footerdemo a{color:var(--moonstone-300);text-decoration:none}
+.footerdemo .cols{display:flex;gap:48px;flex-wrap:wrap;font-size:var(--fs-sm)}
+/* Table */
+table.dt{width:100%;border-collapse:collapse;font-size:var(--fs-sm);background:#fff;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border)}
+table.dt th{text-align:left;background:var(--n-50);padding:12px 16px;font-weight:600;color:var(--sc-500);border-bottom:1px solid var(--border)}
+table.dt td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--text)}
+table.dt tr:last-child td{border-bottom:none}
+table.dt tr:hover td{background:var(--moonstone-50)}
+/* Logo usage */
+.logobox{border:1.5px dashed var(--border-strong);border-radius:var(--r-md);height:120px;display:flex;
+  align-items:center;justify-content:center;text-align:center;font-size:var(--fs-cap);color:var(--text-muted);padding:12px}
+.logobox.dark{background:var(--sc-500);border-color:var(--sc-400);color:var(--sc-200)}
+.logobox.moon{background:var(--moonstone-500);border-color:var(--moonstone-700);color:var(--sc-500)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-3)}
+/* Do / Dont */
+.dd{border-radius:var(--r-md);padding:16px 18px;font-size:var(--fs-sm);border:1px solid var(--border)}
+.do{background:var(--success-bg);border-color:#bfe6cf}
+.dont{background:var(--error-bg);border-color:#f1c4cd}
+.dd b{display:block;margin-bottom:6px}
+.do b{color:var(--success)} .dont b{color:var(--error)}
+/* Type specimen */
+.spec{border-left:3px solid var(--moonstone-200);padding-left:16px;margin:10px 0}
+.spec small{display:block;font-size:var(--fs-cap);color:var(--text-muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+/* Code */
+pre{background:var(--sc-600);color:#E7EAF0;border-radius:var(--r-md);padding:18px 20px;overflow:auto;font-size:13px;
+  line-height:1.6;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
+pre .c{color:var(--moonstone-300)} .codehd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.copy{font-size:var(--fs-cap);font-weight:600;color:var(--moonstone-800);background:var(--moonstone-50);border:1px solid var(--moonstone-200);
+  border-radius:var(--r-sm);padding:5px 10px;cursor:pointer}
+.copy:hover{background:var(--moonstone-100)}
+.scale-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed var(--border);padding:10px 0}
+.scale-row .px{font-size:var(--fs-cap);color:var(--text-muted);font-variant-numeric:tabular-nums}
+.sp-demo{background:var(--moonstone-200);border-radius:3px;height:16px}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.side{display:none}main{padding:var(--sp-5)}.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side">
+  <div class="brand"><span class="dot"></span>Slidr</div>
+  <div class="tag">Design System</div>
+  <nav>
+    <a href="#intro">Overview</a>
+    <a href="#logo">Logo &amp; usage</a>
+    <a href="#color">Color</a>
+    <a href="#type">Typography</a>
+    <a href="#space">Spacing &amp; radius</a>
+    <a href="#elevation">Elevation</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#badges">Badges &amp; tags</a>
+    <a href="#forms">Forms</a>
+    <a href="#alerts">Alerts</a>
+    <a href="#cards">Cards &amp; stats</a>
+    <a href="#nav">Nav &amp; footer</a>
+    <a href="#table">Tables</a>
+    <a href="#a11y">Accessibility</a>
+    <a href="#voice">Voice &amp; rules</a>
+    <a href="#tokens">Tokens (code)</a>
+  </nav>
+</aside>
+
+<main>
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="hero">
+      <div class="eyebrow">Slidr Brand &amp; Product System</div>
+      <h1>The Slidr Design System</h1>
+      <p class="lead">One source of truth for how Slidr looks and feels across the website, decks, dashboards, proposals, and apps. Built on the core brand: Moonstone, Rose, Space Cadet, and Blizzard, with a clean sans-serif type system and a light-first approach.</p>
+      <div class="pills">
+        <span class="badge b-brand"><span class="d"></span>Moonstone #00BBCC</span>
+        <span class="badge b-rose"><span class="d"></span>Rose #FF0078</span>
+        <span class="badge b-neutral"><span class="d"></span>Space Cadet #24283E</span>
+        <span class="badge b-neutral"><span class="d" style="background:#fff;border:1px solid var(--n-300)"></span>Blizzard #FFFFFF</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section id="logo">
+    <div class="eyebrow">Foundations</div>
+    <h2>Logo &amp; usage</h2>
+    <p class="muted">The official Slidr logo is always placed from the master asset file. It is never redrawn, retyped, or recreated in CSS or SVG. Drop the approved file into the slots below.</p>
+    <h3>Approved placements</h3>
+    <div class="grid3">
+      <div><div class="logobox">Primary logo on light<br>(Blizzard / Neutral-50)</div><p class="help">Default. Full-color logo on white or the lightest neutral.</p></div>
+      <div><div class="logobox moon">Logo on Moonstone</div><p class="help">Use the Space Cadet or solid version for legibility on Moonstone.</p></div>
+      <div><div class="logobox dark">Reversed logo on Space Cadet</div><p class="help">White or reversed version for dark footers and accents only.</p></div>
+    </div>
+    <h3>Clear space &amp; minimum size</h3>
+    <div class="grid2">
+      <div class="dd do"><b>Do</b>Keep clear space around the logo equal to the height of the mark on all sides. Maintain a minimum width so the wordmark stays legible (about 96px on screen, 0.75in in print).</div>
+      <div class="dd dont"><b>Do not</b>Recreate, restretch, recolor, rotate, add effects to, or place the logo on a busy or low-contrast background. Never substitute a typed word for the logo.</div>
+    </div>
+    <div class="alert al-info" style="margin-top:16px"><span class="ico">i</span><div>The dashed frames above are placeholders. Share the official logo files (SVG plus PNG, light and reversed) and they drop straight into these slots.</div></div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color">
+    <div class="eyebrow">Foundations</div>
+    <h2>Color</h2>
+    <p class="muted">Four brand colors, each with a full tint and shade ramp, plus a cool neutral ramp and accessible semantic colors. Numbers shown are WCAG contrast against white.</p>
+
+    <h3>Core brand</h3>
+    <div class="swatchgrid">
+      <div class="swatch"><div class="chip" style="background:var(--moonstone-500)"></div><div class="meta"><div class="name">Moonstone</div><div class="hex">#00BBCC</div><div class="ratio muted">Primary. Fills &amp; accents.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--rose-500)"></div><div class="meta"><div class="name">Rose</div><div class="hex">#FF0078</div><div class="ratio muted">Secondary. CTAs &amp; highlights.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--sc-500)"></div><div class="meta"><div class="name">Space Cadet</div><div class="hex">#24283E</div><div class="ratio muted">Text &amp; dark surfaces.</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#fff;border-bottom:1px solid var(--border)"></div><div class="meta"><div class="name">Blizzard</div><div class="hex">#FFFFFF</div><div class="ratio muted">Backgrounds.</div></div></div>
+    </div>
+
+    <h3>Moonstone ramp</h3>
+    <div class="rampbar">
+      <div style="background:var(--moonstone-50)">50</div><div style="background:var(--moonstone-100)">100</div>
+      <div style="background:var(--moonstone-200)">200</div><div style="background:var(--moonstone-300)">300</div>
+      <div style="background:var(--moonstone-400)">400</div><div style="background:var(--moonstone-500);color:#fff">500</div>
+      <div style="background:var(--moonstone-600);color:#fff">600</div><div style="background:var(--moonstone-700);color:#fff">700</div>
+      <div style="background:var(--moonstone-800);color:#fff">800</div><div style="background:var(--moonstone-900);color:#fff">900</div>
+    </div>
+    <p class="help">Moonstone 500 is a fill color, not a text color on white (2.34:1). For Moonstone text or icons on white, use Moonstone 700 (#007F8B, 4.76:1) or darker.</p>
+
+    <h3>Rose ramp</h3>
+    <div class="rampbar">
+      <div style="background:var(--rose-50)">50</div><div style="background:var(--rose-100)">100</div>
+      <div style="background:var(--rose-200)">200</div><div style="background:var(--rose-300)">300</div>
+      <div style="background:var(--rose-400)">400</div><div style="background:var(--rose-500);color:#fff">500</div>
+      <div style="background:var(--rose-600);color:#fff">600</div><div style="background:var(--rose-700);color:#fff">700</div>
+      <div style="background:var(--rose-800);color:#fff">800</div><div style="background:var(--rose-900);color:#fff">900</div>
+    </div>
+    <p class="help">Rose 500 is the CTA color. For Rose text on white, step to Rose 600 (#D60065, 5.19:1) for AA compliance.</p>
+
+    <h3>Space Cadet ramp</h3>
+    <div class="rampbar">
+      <div style="background:var(--sc-50)">50</div><div style="background:var(--sc-100)">100</div>
+      <div style="background:var(--sc-200)">200</div><div style="background:var(--sc-300)">300</div>
+      <div style="background:var(--sc-400);color:#fff">400</div><div style="background:var(--sc-500);color:#fff">500</div>
+      <div style="background:var(--sc-600);color:#fff">600</div><div style="background:var(--sc-700);color:#fff">700</div>
+      <div style="background:var(--sc-800);color:#fff">800</div><div style="background:var(--sc-900);color:#fff">900</div>
+    </div>
+
+    <h3>Neutral (cool gray)</h3>
+    <div class="rampbar">
+      <div style="background:var(--n-50)">50</div><div style="background:var(--n-100)">100</div>
+      <div style="background:var(--n-200)">200</div><div style="background:var(--n-300)">300</div>
+      <div style="background:var(--n-400)">400</div><div style="background:var(--n-500);color:#fff">500</div>
+      <div style="background:var(--n-600);color:#fff">600</div><div style="background:var(--n-700);color:#fff">700</div>
+      <div style="background:var(--n-800);color:#fff">800</div><div style="background:var(--n-900);color:#fff">900</div>
+    </div>
+    <p class="help">Use for borders, dividers, muted text (Neutral 600, 7.26:1), and surfaces. Neutral 50 is the default page background.</p>
+
+    <h3>Semantic</h3>
+    <div class="grid4">
+      <div class="swatch"><div class="chip" style="background:var(--success)"></div><div class="meta"><div class="name">Success</div><div class="hex">#157A47</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--warning)"></div><div class="meta"><div class="name">Warning</div><div class="hex">#8A5800</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--error)"></div><div class="meta"><div class="name">Error</div><div class="hex">#C81E40</div></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--info)"></div><div class="meta"><div class="name">Info</div><div class="hex">#0E6F92</div></div></div>
+    </div>
+    <p class="help">All four pass AA for text on white (5+:1). Each pairs with a soft tinted background (used in the Alerts section).</p>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <div class="eyebrow">Foundations</div>
+    <h2>Typography</h2>
+    <p class="muted">One clean sans-serif family across everything: Inter, falling back to the native system UI stack. No serif, decorative, or monospace fonts for body or display. Monospace is reserved for code only.</p>
+    <div class="demo">
+      <div class="spec"><small>Display / 800 / -3% tracking</small><div style="font-size:var(--fs-display);font-weight:800;letter-spacing:-.03em;line-height:1.05">Move smarter with Slidr</div></div>
+      <div class="spec"><small>H1 / 700</small><div style="font-size:var(--fs-h1);font-weight:700;letter-spacing:-.02em">Turnkey electric microtransit</div></div>
+      <div class="spec"><small>H2 / 700</small><div style="font-size:var(--fs-h2);font-weight:700">We run the whole program</div></div>
+      <div class="spec"><small>H3 / 600</small><div style="font-size:var(--fs-h3);font-weight:600">Right-sized from day one</div></div>
+      <div class="spec"><small>Body / 400</small><div style="font-size:var(--fs-body)">Slidr deploys the vehicles, drivers, and technology so our partners get a finished, branded, accountable ride service. This is the default reading size at 16px with a 1.6 line height.</div></div>
+      <div class="spec"><small>Small / 500</small><div style="font-size:var(--fs-sm);font-weight:500">Used for helper text, captions, and dense UI.</div></div>
+      <div class="spec"><small>Caption / 700 / uppercase</small><div style="font-size:var(--fs-cap);font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--moonstone-700)">Eyebrow label</div></div>
+    </div>
+    <h3>Type scale</h3>
+    <div class="demo">
+      <div class="scale-row"><span>Display</span><span class="px">clamp 38 to 52px / 800 / 1.05</span></div>
+      <div class="scale-row"><span>H1</span><span class="px">36px / 700 / 1.1</span></div>
+      <div class="scale-row"><span>H2</span><span class="px">28px / 700 / 1.2</span></div>
+      <div class="scale-row"><span>H3</span><span class="px">22px / 600 / 1.3</span></div>
+      <div class="scale-row"><span>H4</span><span class="px">18px / 600 / 1.4</span></div>
+      <div class="scale-row"><span>Body</span><span class="px">16px / 400 / 1.6</span></div>
+      <div class="scale-row"><span>Small</span><span class="px">14px / 500 / 1.5</span></div>
+      <div class="scale-row"><span>Caption</span><span class="px">12px / 700 / 1.4</span></div>
+    </div>
+    <p class="help">Weights in use: 400 Regular, 500 Medium, 600 Semibold, 700 Bold, 800 Extrabold (display only).</p>
+  </section>
+
+  <!-- SPACING -->
+  <section id="space">
+    <div class="eyebrow">Foundations</div>
+    <h2>Spacing &amp; radius</h2>
+    <p class="muted">A 4px base scale keeps rhythm consistent. Use the steps, not arbitrary values.</p>
+    <div class="demo">
+      <div class="col">
+        <div class="row"><span class="px" style="width:80px">4 / sp-1</span><div class="sp-demo" style="width:4px"></div></div>
+        <div class="row"><span class="px" style="width:80px">8 / sp-2</span><div class="sp-demo" style="width:8px"></div></div>
+        <div class="row"><span class="px" style="width:80px">12 / sp-3</span><div class="sp-demo" style="width:12px"></div></div>
+        <div class="row"><span class="px" style="width:80px">16 / sp-4</span><div class="sp-demo" style="width:16px"></div></div>
+        <div class="row"><span class="px" style="width:80px">24 / sp-5</span><div class="sp-demo" style="width:24px"></div></div>
+        <div class="row"><span class="px" style="width:80px">32 / sp-6</span><div class="sp-demo" style="width:32px"></div></div>
+        <div class="row"><span class="px" style="width:80px">48 / sp-7</span><div class="sp-demo" style="width:48px"></div></div>
+        <div class="row"><span class="px" style="width:80px">64 / sp-8</span><div class="sp-demo" style="width:64px"></div></div>
+      </div>
+    </div>
+    <h3>Corner radius</h3>
+    <div class="row">
+      <div style="text-align:center"><div style="width:90px;height:60px;background:var(--moonstone-100);border:1px solid var(--moonstone-300);border-radius:var(--r-sm)"></div><div class="help">sm 6px</div></div>
+      <div style="text-align:center"><div style="width:90px;height:60px;background:var(--moonstone-100);border:1px solid var(--moonstone-300);border-radius:var(--r-md)"></div><div class="help">md 10px</div></div>
+      <div style="text-align:center"><div style="width:90px;height:60px;background:var(--moonstone-100);border:1px solid var(--moonstone-300);border-radius:var(--r-lg)"></div><div class="help">lg 16px</div></div>
+      <div style="text-align:center"><div style="width:90px;height:60px;background:var(--moonstone-100);border:1px solid var(--moonstone-300);border-radius:var(--r-pill)"></div><div class="help">pill 999px</div></div>
+    </div>
+  </section>
+
+  <!-- ELEVATION -->
+  <section id="elevation">
+    <div class="eyebrow">Foundations</div>
+    <h2>Elevation</h2>
+    <p class="muted">Soft, low shadows tinted with Space Cadet. Light theme means restraint: shadow adds hierarchy, not drama.</p>
+    <div class="grid3">
+      <div class="card" style="padding:24px;box-shadow:var(--sh-sm)"><b>Small</b><p class="help">Cards, inputs, resting surfaces.</p></div>
+      <div class="card" style="padding:24px;box-shadow:var(--sh-md)"><b>Medium</b><p class="help">Hover, dropdowns, popovers.</p></div>
+      <div class="card" style="padding:24px;box-shadow:var(--sh-lg)"><b>Large</b><p class="help">Modals, key callouts.</p></div>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section id="buttons">
+    <div class="eyebrow">Components</div>
+    <h2>Buttons</h2>
+    <p class="muted">Primary is Moonstone with Space Cadet text. The high-intent CTA is Rose with white text. Secondary and ghost recede.</p>
+    <div class="demo col">
+      <div class="row">
+        <button class="btn btn-primary">Primary action</button>
+        <button class="btn btn-cta">Book a demo</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+      <div class="divider"></div>
+      <div class="row">
+        <button class="btn btn-cta btn-sm">Small</button>
+        <button class="btn btn-cta">Medium</button>
+        <button class="btn btn-cta btn-lg">Large</button>
+      </div>
+      <p class="help">Tab to a button to see the focus ring. Primary uses Space Cadet text on Moonstone (6.2:1). The Rose CTA uses white text and should keep labels at 16px or larger and semibold. For smaller Rose labels, use Rose 600.</p>
+    </div>
+  </section>
+
+  <!-- BADGES -->
+  <section id="badges">
+    <div class="eyebrow">Components</div>
+    <h2>Badges &amp; tags</h2>
+    <div class="demo row">
+      <span class="badge b-brand"><span class="d"></span>Active</span>
+      <span class="badge b-rose"><span class="d"></span>New</span>
+      <span class="badge b-neutral"><span class="d"></span>Draft</span>
+      <span class="badge b-success"><span class="d"></span>Live</span>
+      <span class="badge b-warning"><span class="d"></span>Pending</span>
+      <span class="badge b-error"><span class="d"></span>Lost</span>
+      <span class="badge b-info"><span class="d"></span>Pilot</span>
+    </div>
+  </section>
+
+  <!-- FORMS -->
+  <section id="forms">
+    <div class="eyebrow">Components</div>
+    <h2>Forms</h2>
+    <div class="demo grid2">
+      <div>
+        <label class="fld" for="i1">Organization name</label>
+        <input class="input" id="i1" placeholder="Florida State University">
+        <div class="help">Focus the field to see the Moonstone ring.</div>
+      </div>
+      <div>
+        <label class="fld" for="i2">Email</label>
+        <input class="input err" id="i2" value="not-an-email">
+        <div class="help err">Enter a valid email address.</div>
+      </div>
+      <div>
+        <label class="fld" for="i3">Segment</label>
+        <select class="input" id="i3"><option>Higher Education</option><option>Municipal</option><option>Hospitality</option><option>Community</option></select>
+      </div>
+      <div>
+        <label class="fld">Service type</label>
+        <div class="row" style="gap:18px;padding-top:8px">
+          <label class="row" style="gap:8px;font-size:var(--fs-sm)"><input type="radio" name="r" checked> On demand</label>
+          <label class="row" style="gap:8px;font-size:var(--fs-sm)"><input type="radio" name="r"> Fixed route</label>
+          <label class="row" style="gap:8px;font-size:var(--fs-sm)"><input type="checkbox" checked> Electric</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section id="alerts">
+    <div class="eyebrow">Components</div>
+    <h2>Alerts</h2>
+    <div class="demo col">
+      <div class="alert al-info"><span class="ico">i</span><div>Your program proposal is ready to review.</div></div>
+      <div class="alert al-success"><span class="ico">✓</span><div>Contract signed. Launch is scheduled in 45 days.</div></div>
+      <div class="alert al-warning"><span class="ico">!</span><div>Charging permit is still pending at the garage.</div></div>
+      <div class="alert al-error"><span class="ico">×</span><div>Payment failed. Update the billing method to continue.</div></div>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="cards">
+    <div class="eyebrow">Components</div>
+    <h2>Cards &amp; stats</h2>
+    <div class="row" style="align-items:stretch">
+      <div class="card ccard">
+        <div class="top"></div>
+        <div class="body">
+          <span class="badge b-brand"><span class="d"></span>Higher Ed</span>
+          <h4 style="margin-top:10px">FSU Safe Ride</h4>
+          <p class="help" style="font-size:var(--fs-sm)">Three electric vans, free late-night rides for 40,000 plus students.</p>
+          <button class="btn btn-ghost btn-sm" style="margin-top:12px;padding-left:0">View deployment →</button>
+        </div>
+      </div>
+      <div class="card stat" style="flex:1;min-width:160px"><div class="num">1M+</div><div class="lbl">Rides delivered</div></div>
+      <div class="card stat" style="flex:1;min-width:160px"><div class="num">100%</div><div class="lbl">Electric fleet</div></div>
+      <div class="card stat" style="flex:1;min-width:160px"><div class="num">20+</div><div class="lbl">Deployments</div></div>
+    </div>
+  </section>
+
+  <!-- NAV -->
+  <section id="nav">
+    <div class="eyebrow">Patterns</div>
+    <h2>Navigation &amp; footer</h2>
+    <div class="navbar" style="margin-bottom:16px">
+      <div class="logo-mark"><span class="dot"></span>Slidr</div>
+      <div class="links"><span>Solutions</span><span>Deployments</span><span>Resources</span><span>About</span></div>
+      <button class="btn btn-cta btn-sm">Book a demo</button>
+    </div>
+    <p class="help" style="margin-bottom:16px">Nav logo shown as a placeholder mark. Replace with the official logo file.</p>
+    <div class="footerdemo">
+      <div class="cols">
+        <div><strong>Slidr</strong><p style="color:var(--sc-200);margin-top:6px;max-width:30ch">Turnkey electric microtransit. We run the whole program.</p></div>
+        <div><strong>Solutions</strong><p style="margin-top:6px"><a>Universities</a><br><a>Municipal</a><br><a>Hospitality</a><br><a>Communities</a></p></div>
+        <div><strong>Company</strong><p style="margin-top:6px"><a>Deployments</a><br><a>Resources</a><br><a>Careers</a></p></div>
+      </div>
+    </div>
+    <p class="help">Space Cadet is the approved dark surface for footers and intentional accents. The rest of the product stays light.</p>
+  </section>
+
+  <!-- TABLE -->
+  <section id="table">
+    <div class="eyebrow">Components</div>
+    <h2>Tables</h2>
+    <table class="dt">
+      <thead><tr><th>Program</th><th>Segment</th><th>Status</th><th>Rides</th></tr></thead>
+      <tbody>
+        <tr><td>CatawbaGO</td><td>Higher Ed</td><td><span class="badge b-success"><span class="d"></span>Live</span></td><td>14,785</td></tr>
+        <tr><td>FSU Safe Ride</td><td>Higher Ed</td><td><span class="badge b-success"><span class="d"></span>Live</span></td><td>Active</td></tr>
+        <tr><td>Cove Inn</td><td>Hospitality</td><td><span class="badge b-success"><span class="d"></span>Live</span></td><td>Seasonal</td></tr>
+        <tr><td>Saint Leo</td><td>Higher Ed</td><td><span class="badge b-info"><span class="d"></span>Launching</span></td><td>New</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- A11Y -->
+  <section id="a11y">
+    <div class="eyebrow">Standards</div>
+    <h2>Accessibility</h2>
+    <p class="muted">Measured WCAG contrast ratios for the pairings you will actually use. Target AA: 4.5:1 for normal text, 3:1 for large or bold text and UI.</p>
+    <table class="dt">
+      <thead><tr><th>Pairing</th><th>Ratio</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>Space Cadet text on Blizzard</td><td>14.5:1</td><td><span class="badge b-success"><span class="d"></span>AA &amp; AAA</span></td></tr>
+        <tr><td>White text on Space Cadet</td><td>14.5:1</td><td><span class="badge b-success"><span class="d"></span>AA &amp; AAA</span></td></tr>
+        <tr><td>Space Cadet text on Moonstone (primary button)</td><td>6.2:1</td><td><span class="badge b-success"><span class="d"></span>AA</span></td></tr>
+        <tr><td>Neutral 600 muted text on white</td><td>7.26:1</td><td><span class="badge b-success"><span class="d"></span>AA</span></td></tr>
+        <tr><td>Moonstone 700 text on white</td><td>4.76:1</td><td><span class="badge b-success"><span class="d"></span>AA</span></td></tr>
+        <tr><td>Rose 600 text on white</td><td>5.19:1</td><td><span class="badge b-success"><span class="d"></span>AA</span></td></tr>
+        <tr><td>White on Rose 500 (CTA, large/bold only)</td><td>3.8:1</td><td><span class="badge b-warning"><span class="d"></span>Large text only</span></td></tr>
+        <tr><td>Moonstone 500 text on white</td><td>2.34:1</td><td><span class="badge b-error"><span class="d"></span>Do not use for text</span></td></tr>
+      </tbody>
+    </table>
+    <h3>Rules that follow</h3>
+    <div class="col" style="gap:10px">
+      <div class="dd do"><b>Do</b>Use Moonstone 500 as a fill or accent, with Space Cadet text on top. Use Moonstone 700 or darker for any Moonstone-colored text on white. Use Rose 600 for Rose text. Keep a visible focus ring on every interactive element.</div>
+      <div class="dd dont"><b>Do not</b>Put Moonstone 500 text on a white background, or white text on Moonstone. Do not rely on color alone to signal state; pair it with a label or icon.</div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section id="voice">
+    <div class="eyebrow">Standards</div>
+    <h2>Voice &amp; brand rules</h2>
+    <div class="grid2">
+      <div class="dd do"><b>Always</b>Call the company "Slidr." Write in a clear, confident, human voice. Use light backgrounds by default. Use the real Slidr and partner logos from master files. Use the Inter or system sans-serif stack.</div>
+      <div class="dd dont"><b>Never</b>Use "Slidr Rides." Use em dashes in any copy (use periods, commas, or "to" for ranges). Use dark backgrounds unless a piece explicitly calls for one. Recreate logos in text, CSS, or SVG. Use serif, decorative, or monospace fonts for body or display.</div>
+    </div>
+    <h3>Color application</h3>
+    <table class="dt">
+      <thead><tr><th>Color</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge b-brand"><span class="d"></span>Moonstone</span></td><td>Primary fills, accents, highlights, primary buttons, data and charts.</td></tr>
+        <tr><td><span class="badge b-rose"><span class="d"></span>Rose</span></td><td>High-intent CTAs and key highlights. Used sparingly so it stays loud.</td></tr>
+        <tr><td><span class="badge b-neutral"><span class="d"></span>Space Cadet</span></td><td>Body text, headings, and intentional dark surfaces like footers.</td></tr>
+        <tr><td><span class="badge b-neutral"><span class="d" style="background:#fff;border:1px solid var(--n-300)"></span>Blizzard</span></td><td>The default background for everything.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- TOKENS -->
+  <section id="tokens">
+    <div class="eyebrow">For developers</div>
+    <h2>Tokens (copy-ready)</h2>
+    <p class="muted">Drop these CSS variables into the root of any Slidr web project, or import the JSON into design tooling. The companion file slidr-tokens.css ships the same values.</p>
+    <div class="codehd"><h4 style="margin:0">CSS custom properties</h4><button class="copy" onclick="copyCode('css')">Copy CSS</button></div>
+    <pre id="css">:root{
+  <span class="c">/* brand */</span>
+  --moonstone:#00BBCC; --rose:#FF0078; --spacecadet:#24283E; --blizzard:#FFFFFF;
+  --moonstone-700:#007F8B; --rose-600:#D60065; <span class="c">/* AA text variants */</span>
+  <span class="c">/* roles */</span>
+  --bg:#F7F7F8; --surface:#FFFFFF; --text:#24283E; --text-muted:#51566B; --border:#D4D6DB;
+  --primary:#00BBCC; --on-primary:#24283E; --cta:#FF0078; --on-cta:#FFFFFF; --link:#007F8B;
+  <span class="c">/* type */</span>
+  --font:'Inter',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  <span class="c">/* spacing 4px base */</span>
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-pill:999px;
+}</pre>
+    <div class="codehd" style="margin-top:20px"><h4 style="margin:0">JSON tokens</h4><button class="copy" onclick="copyCode('json')">Copy JSON</button></div>
+    <pre id="json">{
+  "color": {
+    "moonstone": {"500":"#00BBCC","700":"#007F8B"},
+    "rose": {"500":"#FF0078","600":"#D60065"},
+    "spaceCadet": {"500":"#24283E"},
+    "blizzard": "#FFFFFF",
+    "neutral": {"50":"#F7F7F8","200":"#D4D6DB","600":"#51566B"},
+    "semantic": {"success":"#157A47","warning":"#8A5800","error":"#C81E40","info":"#0E6F92"}
+  },
+  "font": {"family":"Inter, system-ui, -apple-system, Helvetica Neue, Arial, sans-serif"},
+  "space": {"1":4,"2":8,"3":12,"4":16,"5":24,"6":32,"7":48,"8":64},
+  "radius": {"sm":6,"md":10,"lg":16,"pill":999}
+}</pre>
+    <div class="divider"></div>
+    <p class="help">Slidr Design System. Light-first, accessible, built on Moonstone, Rose, Space Cadet, and Blizzard.</p>
+  </section>
+</main>
+</div>
+<script>
+function copyCode(id){
+  var el=document.getElementById(id);
+  var text=el.innerText;
+  navigator.clipboard.writeText(text).then(function(){
+    var btn=event.target; var old=btn.innerText; btn.innerText='Copied';
+    setTimeout(function(){btn.innerText=old;},1400);
+  });
+}
+</script>
+</body>
+</html>
